@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import com.mongodb.client.MongoDatabase;
+import org.bson.Document;
 
 public class Main {
     //metoda za brojanje pasa po statusu
@@ -24,6 +26,11 @@ public class Main {
     }
 
     public static void main(String[] args) {
+
+            //testiranje konekcije s bazom
+            MongoDatabase baza = MongoDBConnection.getDatabase();
+            baza.runCommand(new Document("ping", 1));
+            System.out.println("uspjesno");
 
         //postavljanje pocetnih pasa
         Dog pas1 = new Dog("Rex", 3, "Mješanac", "Srednji", "Udomljen");
@@ -52,7 +59,7 @@ public class Main {
             pas.ispisKartona();
             System.out.println();
         }
-        //ispis statistika
+        //ispis statistike pasa
         System.out.println("U sklonistu " + brojPremaStatusu(psi, "U skloništu"));
         System.out.println("Na lijecenju " + brojPremaStatusu(psi, "Na liječenju"));
         System.out.println("Udomljen " + brojPremaStatusu(psi, "Udomljen"));
