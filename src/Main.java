@@ -1,20 +1,63 @@
+import java.util.ArrayList;
+
 public class Main {
+    //metoda za brojanje pasa po statusu
+    public static int brojPremaStatusu(ArrayList<Dog> psi, String status){
+        int brStatus = 0;
+        for (Dog pas : psi){
+            if(pas.getStatus().equals(status)){
+                brStatus++;
+            }
+        }
+        return brStatus;
+    }
+
+    //metoda za brojanje pasa po velicini
+    public static int brojPremaVelicini(ArrayList<Dog> psi, String velicina){
+        int brVelicina = 0;
+        for(Dog pas : psi){
+            if(pas.getVelicina().equals(velicina)){
+                brVelicina++;
+            }
+        }
+        return brVelicina;
+    }
+
     public static void main(String[] args) {
-        //Dog pas1 = new Dog("Rex", 3, "Mješanac", "Srednji", "Udomljen");
+
+        //postavljanje pocetnih pasa
+        Dog pas1 = new Dog("Rex", 3, "Mješanac", "Srednji", "Udomljen");
         Dog pas2 = new Dog("Luna", 2, "Labrador", "Veliki", "U skloništu");
+        Dog pas3 = new Dog("Boris", 7, "Mješanac", "Srednji", "Udomljen");
+        Dog pas4 = new Dog("Zara", 1, "Husky", "Veliki", "U skloništu");
 
-        //testiranje try catch i throw
-        pas2.ispisKartona();
-        try {
-            Dog pas1 = new Dog("Rex", -4, "Mješanac", "Srednji", "Udomljen");
-        } catch (IllegalArgumentException greska) {
-            System.out.println(greska.getMessage());
-        }
-        try {
-            pas2.setStatus("test");
-        } catch (IllegalArgumentException greska) {
-            System.out.println(greska.getMessage());
+        //kreiranje liste i dodavanje pocetnih pasa
+        ArrayList<Dog> psi = new ArrayList<>();
+        psi.add(pas1);
+        psi.add(pas2);
+        psi.add(pas3);
+        psi.add(pas4);
+
+        //ispis svih pasa iz liste
+        for(Dog pas : psi){
+            pas.ispisKartona();
+            System.out.println();
         }
 
+        //testiranja
+        psi.get(1).setStatus("Udomljen");
+        psi.remove(2);
+        System.out.println("Trenutni broj pasa " +psi.size());
+        for(Dog pas : psi){
+            pas.ispisKartona();
+            System.out.println();
+        }
+        //ispis statistika
+        System.out.println("U sklonistu " + brojPremaStatusu(psi, "U skloništu"));
+        System.out.println("Na lijecenju " + brojPremaStatusu(psi, "Na liječenju"));
+        System.out.println("Udomljen " + brojPremaStatusu(psi, "Udomljen"));
+        System.out.println("Malih " + brojPremaVelicini(psi, "Mali"));
+        System.out.println("Velikih " + brojPremaVelicini(psi, "Veliki"));
+        System.out.println("Srednjih " + brojPremaVelicini(psi, "Srednji"));
     }
 }
