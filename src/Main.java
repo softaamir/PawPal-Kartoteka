@@ -1,13 +1,15 @@
 import java.util.ArrayList;
+
 import com.mongodb.client.MongoDatabase;
 import org.bson.Document;
+import com.mongodb.client.MongoCollection;
 
 public class Main {
     //metoda za brojanje pasa po statusu
-    public static int brojPremaStatusu(ArrayList<Dog> psi, String status){
+    public static int brojPremaStatusu(ArrayList<Dog> psi, String status) {
         int brStatus = 0;
-        for (Dog pas : psi){
-            if(pas.getStatus().equals(status)){
+        for (Dog pas : psi) {
+            if (pas.getStatus().equals(status)) {
                 brStatus++;
             }
         }
@@ -15,10 +17,10 @@ public class Main {
     }
 
     //metoda za brojanje pasa po velicini
-    public static int brojPremaVelicini(ArrayList<Dog> psi, String velicina){
+    public static int brojPremaVelicini(ArrayList<Dog> psi, String velicina) {
         int brVelicina = 0;
-        for(Dog pas : psi){
-            if(pas.getVelicina().equals(velicina)){
+        for (Dog pas : psi) {
+            if (pas.getVelicina().equals(velicina)) {
                 brVelicina++;
             }
         }
@@ -27,10 +29,9 @@ public class Main {
 
     public static void main(String[] args) {
 
-            //testiranje konekcije s bazom
-            MongoDatabase baza = MongoDBConnection.getDatabase();
-            baza.runCommand(new Document("ping", 1));
-            System.out.println("uspjesno");
+        MongoDatabase baza = MongoDBConnection.getDatabase();
+
+        MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
 
         //postavljanje pocetnih pasa
         Dog pas1 = new Dog("Rex", 3, "Mješanac", "Srednji", "Udomljen");
@@ -45,26 +46,13 @@ public class Main {
         psi.add(pas3);
         psi.add(pas4);
 
-        //ispis svih pasa iz liste
-        for(Dog pas : psi){
-            pas.ispisKartona();
-            System.out.println();
+        //uvrstavanje pocetnih pasa u bazu
+        if (kolekcija.countDocuments() == 0) {
+            for (Dog pas : psi) {
+                Document dokument = pas.toDocument();
+                kolekcija.insertOne(dokument);
+            }
         }
 
-        //testiranja
-        psi.get(1).setStatus("Udomljen");
-        psi.remove(2);
-        System.out.println("Trenutni broj pasa " +psi.size());
-        for(Dog pas : psi){
-            pas.ispisKartona();
-            System.out.println();
-        }
-        //ispis statistike pasa
-        System.out.println("U sklonistu " + brojPremaStatusu(psi, "U skloništu"));
-        System.out.println("Na lijecenju " + brojPremaStatusu(psi, "Na liječenju"));
-        System.out.println("Udomljen " + brojPremaStatusu(psi, "Udomljen"));
-        System.out.println("Malih " + brojPremaVelicini(psi, "Mali"));
-        System.out.println("Velikih " + brojPremaVelicini(psi, "Veliki"));
-        System.out.println("Srednjih " + brojPremaVelicini(psi, "Srednji"));
     }
 }
