@@ -45,9 +45,9 @@ public class Dog {
         if (dob >= 0 && dob < 50) {
             this.dob = dob;
         } else if (dob < 0) {
-            System.out.println("Dob ne smije biti manja od 0");
+            throw new IllegalArgumentException("Dob ne smije biti manja od 0");
         } else if (dob >= 50) {
-            System.out.println("Dob mora biti manja od 50");
+            throw new IllegalArgumentException("Dob mora biti manja od 50");
         }
     }
 
@@ -55,7 +55,7 @@ public class Dog {
         if (pasmina.length() >= 2 && 25 >= pasmina.length()) {
             this.pasmina = pasmina;
         } else {
-            System.out.println("Neispravan unos");
+            throw new IllegalArgumentException("Naziv pasmine mora biti izmedju 2 i 25 karaktera");
         }
     }
 
@@ -63,7 +63,7 @@ public class Dog {
         if (velicina.equals("Mali") || velicina.equals("Srednji") || velicina.equals("Veliki")) {
             this.velicina = velicina;
         } else {
-            System.out.println("Neispravan unos");
+            throw new IllegalArgumentException("Neispravno unesena veličina psa");
         }
     }
 
@@ -71,7 +71,7 @@ public class Dog {
         if (status.equals("U skloništu") || status.equals("Udomljen") || status.equals("Na liječenju")) {
             this.status = status;
         } else {
-            System.out.println("Neispravan unos");
+            throw new IllegalArgumentException("Neispravno unesen status psa");
         }
     }
 
