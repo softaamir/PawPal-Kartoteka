@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import com.mongodb.client.MongoDatabase;
 import org.bson.Document;
 import com.mongodb.client.MongoCollection;
+import javax.swing.*;
 
 public class Main {
 
@@ -72,5 +73,13 @@ public class Main {
             pas.ispisKartona();
             System.out.println("--------------------");
         }
+
+        JFrame prozor = new JFrame("PawPal");
+        PawPalGUI gui = new PawPalGUI();
+        prozor.setContentPane(gui.getMainPanel());
+        prozor.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        prozor.pack();
+        prozor.setLocationRelativeTo(null);
+        prozor.setVisible(true);
     }
 }
