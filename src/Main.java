@@ -28,6 +28,17 @@ public class Main {
         return brVelicina;
     }
 
+    //metoda za brojanje pasa po spolu
+    public static int brojPremaSpolu(ArrayList<Dog> psi, String spol) {
+        int brSpol = 0;
+        for (Dog pas : psi) {
+            if (pas.getSpol().equals(spol)) {
+                brSpol++;
+            }
+        }
+        return brSpol;
+    }
+
     public static void main(String[] args) {
 
         MongoDatabase baza = MongoDBConnection.getDatabase();
@@ -55,25 +66,7 @@ public class Main {
             }
         }
 
-        //citanje i ispis pasa iz baze
-        ArrayList<Dog> psiIzBaze = new ArrayList<>();
-
-        for (Document dokument : kolekcija.find()) {
-            String ime = dokument.getString("ime");
-            int dob = dokument.getInteger("dob");
-            String pasmina = dokument.getString("pasmina");
-            String velicina = dokument.getString("velicina");
-            String status = dokument.getString("status");
-            double tezina = dokument.getDouble("tezina");
-            String spol = dokument.getString("spol");
-
-            Dog pas = new Dog(ime, dob, pasmina, velicina, status, tezina, spol);
-
-            psiIzBaze.add(pas);
-            pas.ispisKartona();
-            System.out.println("--------------------");
-        }
-
+        //kreiranje GUI prozora
         JFrame prozor = new JFrame("PawPal");
         PawPalGUI gui = new PawPalGUI();
         prozor.setContentPane(gui.getMainPanel());
