@@ -7,14 +7,18 @@ public class Dog {
         private String pasmina;
         private String velicina;
         private String status;
+        private double tezina;
+        private String spol;
 
         //konstruktor za postavljanje vrijednosti o psu
-        public Dog(String ime, int dob, String pasmina, String velicina, String status) {
+        public Dog(String ime, int dob, String pasmina, String velicina, String status, double tezina, String spol) {
             setIme(ime);
             setDob(dob);
             setPasmina(pasmina);
             setVelicina(velicina);
             setStatus(status);
+            setTezina(tezina);
+            setSpol(spol);
         }
 
         //getter metode za pristup podacima o psu
@@ -36,6 +40,14 @@ public class Dog {
 
         public String getStatus() {
             return status;
+        }
+
+        public double getTezina() {
+            return tezina;
+        }
+
+        public String getSpol() {
+            return spol;
         }
 
         //setter metode za izmjene podataka o psu
@@ -77,6 +89,22 @@ public class Dog {
             }
         }
 
+        public void setTezina(double tezina) {
+            if (tezina > 0) {
+                this.tezina = tezina;
+            } else {
+                throw new IllegalArgumentException("Težina mora biti veća od 0");
+            }
+        }
+
+        public void setSpol(String spol) {
+            if (spol.equals("Muški") || spol.equals("Ženski")) {
+                this.spol = spol;
+            } else {
+                throw new IllegalArgumentException("Spol mora biti Muški ili Ženski");
+            }
+        }
+
         //ispis podataka o psu
         public void ispisKartona() {
             System.out.println("Ime: " + ime);
@@ -84,6 +112,8 @@ public class Dog {
             System.out.println("Pasmina: " + pasmina);
             System.out.println("Velicina: " + velicina);
             System.out.println("Status: " + status);
+            System.out.println("Tezina: " + tezina);
+            System.out.println("Spol: " + spol);
         }
 
         //pretvaranje podataka o psu u dokument
@@ -94,6 +124,8 @@ public class Dog {
             dokument.append("pasmina", pasmina);
             dokument.append("velicina", velicina);
             dokument.append("status", status);
+            dokument.append("tezina", tezina);
+            dokument.append("spol", spol);
 
             return dokument;
         }

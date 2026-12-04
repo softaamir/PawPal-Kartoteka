@@ -1,10 +1,10 @@
 import java.util.ArrayList;
-
 import com.mongodb.client.MongoDatabase;
 import org.bson.Document;
 import com.mongodb.client.MongoCollection;
 
 public class Main {
+
     //metoda za brojanje pasa po statusu
     public static int brojPremaStatusu(ArrayList<Dog> psi, String status) {
         int brStatus = 0;
@@ -34,10 +34,10 @@ public class Main {
         MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
 
         //postavljanje pocetnih pasa
-        Dog pas1 = new Dog("Rex", 3, "Mješanac", "Srednji", "Udomljen");
-        Dog pas2 = new Dog("Luna", 2, "Labrador", "Veliki", "U skloništu");
-        Dog pas3 = new Dog("Boris", 7, "Mješanac", "Srednji", "Udomljen");
-        Dog pas4 = new Dog("Zara", 1, "Husky", "Veliki", "U skloništu");
+        Dog pas1 = new Dog("Rex", 3, "Mješanac", "Srednji", "Udomljen", 15.5, "Muški");
+        Dog pas2 = new Dog("Luna", 2, "Labrador", "Veliki", "U skloništu", 28.0, "Ženski");
+        Dog pas3 = new Dog("Boris", 7, "Mješanac", "Srednji", "Udomljen", 18.2, "Muški");
+        Dog pas4 = new Dog("Zara", 1, "Husky", "Veliki", "U skloništu", 22.0, "Ženski");
 
         //kreiranje liste i dodavanje pocetnih pasa
         ArrayList<Dog> psi = new ArrayList<>();
@@ -54,5 +54,23 @@ public class Main {
             }
         }
 
+        //citanje i ispis pasa iz baze
+        ArrayList<Dog> psiIzBaze = new ArrayList<>();
+
+        for (Document dokument : kolekcija.find()) {
+            String ime = dokument.getString("ime");
+            int dob = dokument.getInteger("dob");
+            String pasmina = dokument.getString("pasmina");
+            String velicina = dokument.getString("velicina");
+            String status = dokument.getString("status");
+            double tezina = dokument.getDouble("tezina");
+            String spol = dokument.getString("spol");
+
+            Dog pas = new Dog(ime, dob, pasmina, velicina, status, tezina, spol);
+
+            psiIzBaze.add(pas);
+            pas.ispisKartona();
+            System.out.println("--------------------");
+        }
     }
 }
