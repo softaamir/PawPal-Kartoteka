@@ -48,7 +48,6 @@ public class Dog {
         public ObjectId getId() { return id; }
 
         //setter metode za izmjene podataka o psu
-
         public void setId(ObjectId id) {
             this.id = id;
         }

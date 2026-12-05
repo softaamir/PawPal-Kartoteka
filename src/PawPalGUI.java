@@ -1,5 +1,7 @@
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -32,26 +34,16 @@ public class PawPalGUI {
     public PawPalGUI() {
         ucitajTabelu();
 
-        //postavljanje boja dugmadi
-        dodajButton.setBackground(new Color(40, 125, 70));
-        izmijeniButton.setBackground(new Color(50, 103, 173));
-        obrisiButton.setBackground(new Color(181, 60, 60));
-        udomiButton.setBackground(new Color(121, 80, 168));
-        exportButton.setBackground(new Color(85, 85, 85));
-
-        //postavljanje boje teksta
-        dodajButton.setForeground(Color.WHITE);
-        izmijeniButton.setForeground(Color.WHITE);
-        obrisiButton.setForeground(Color.WHITE);
-        udomiButton.setForeground(Color.WHITE);
-        exportButton.setForeground(Color.WHITE);
+        //boje teksta na dugmadima
+        dodajButton.setForeground(new Color(40, 125, 70));
+        izmijeniButton.setForeground(new Color(50, 103, 173));
+        obrisiButton.setForeground(new Color(181, 60, 60));
 
         //dodavanje psa
         dodajButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 try {
-                    //preuzimanje podataka iz polja za unos
                     String ime = imeField.getText();
                     int dob = Integer.parseInt(dobField.getText());
                     String pasmina = pasminaField.getText();
@@ -66,7 +58,7 @@ public class PawPalGUI {
 
                     Dog pas = new Dog(ime, dob, pasmina, velicina, status, tezina, spol);
 
-                    //dodavanje novog psa u bazu
+                    //pretvaranje objekta u dokument i upis u bazu
                     MongoDatabase baza = MongoDBConnection.getDatabase();
                     MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
 
@@ -75,7 +67,7 @@ public class PawPalGUI {
 
                     ucitajTabelu();
 
-                    //praznjenje polja nakon uspjesnog dodavanja
+                    //praznjenje polja za unos sljedeceg psa
                     imeField.setText("");
                     dobField.setText("");
                     pasminaField.setText("");
@@ -97,7 +89,6 @@ public class PawPalGUI {
             public void actionPerformed(ActionEvent e) {
                 int indeks = psiTable.getSelectedRow();
 
-                //provjera da li je pas oznacen
                 if (indeks == -1) {
                     JOptionPane.showMessageDialog(mainPanel, "Oznacite psa!");
                     return;
@@ -110,7 +101,6 @@ public class PawPalGUI {
                     return;
                 }
 
-                //potvrda udomljavanja
                 int potvrda = JOptionPane.showConfirmDialog(
                         mainPanel,
                         "Da li zelite udomiti psa " + pas.getIme() + "?",
@@ -122,7 +112,7 @@ public class PawPalGUI {
                     MongoDatabase baza = MongoDBConnection.getDatabase();
                     MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
 
-                    //promjena statusa oznacenog psa u bazi
+                    //mijenja se samo status psa, ostali podaci ostaju isti
                     kolekcija.updateOne(
                             Filters.eq("_id", pas.getId()),
                             Updates.set("status", "Udomljen")
@@ -139,9 +129,9 @@ public class PawPalGUI {
         obrisiButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                //isti nacin odabira psa kao kod udomljavanja
                 int indeks = psiTable.getSelectedRow();
 
-                //provjera da li je pas oznacen
                 if (indeks == -1) {
                     JOptionPane.showMessageDialog(mainPanel, "Oznacite psa!");
                     return;
@@ -149,7 +139,6 @@ public class PawPalGUI {
 
                 Dog pas = psi.get(indeks);
 
-                //potvrda brisanja
                 int potvrda = JOptionPane.showConfirmDialog(
                         mainPanel,
                         "Da li zelite obrisati psa " + pas.getIme() + "?",
@@ -161,12 +150,89 @@ public class PawPalGUI {
                     MongoDatabase baza = MongoDBConnection.getDatabase();
                     MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
 
-                    //brisanje oznacenog psa iz baze
+                    //brisanje psa prema njegovom ID-u
                     kolekcija.deleteOne(Filters.eq("_id", pas.getId()));
 
                     ucitajTabelu();
 
                     JOptionPane.showMessageDialog(mainPanel, "Pas je uspjesno obrisan!");
+                }
+            }
+        });
+
+        //klikom na psa u tabeli njegovi podaci se ucitavaju u polja
+        psiTable.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+            @Override
+            public void valueChanged(ListSelectionEvent e) {
+                int indeks = psiTable.getSelectedRow();
+
+                if (indeks != -1) {
+                    Dog pas = psi.get(indeks);
+
+                    imeField.setText(pas.getIme());
+                    dobField.setText(String.valueOf(pas.getDob()));
+                    pasminaField.setText(pas.getPasmina());
+                    tezinaField.setText(String.valueOf(pas.getTezina()));
+                    velicinaCombo.setSelectedItem(pas.getVelicina());
+                    statusCombo.setSelectedItem(pas.getStatus());
+                    spolCombo.setSelectedItem(pas.getSpol());
+                }
+            }
+        });
+
+        //izmjena podataka o psu
+        izmijeniButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                int indeks = psiTable.getSelectedRow();
+
+                if (indeks == -1) {
+                    JOptionPane.showMessageDialog(mainPanel, "Oznacite psa!");
+                    return;
+                }
+
+                Dog odabraniPas = psi.get(indeks);
+
+                try {
+                    //preuzimanje i provjera podataka kao kod dodavanja psa
+                    String ime = imeField.getText();
+                    int dob = Integer.parseInt(dobField.getText());
+                    String pasmina = pasminaField.getText();
+                    String velicina = (String) velicinaCombo.getSelectedItem();
+                    String status = (String) statusCombo.getSelectedItem();
+                    double tezina = Double.parseDouble(tezinaField.getText());
+                    String spol = (String) spolCombo.getSelectedItem();
+
+                    if (ime.isBlank()) {
+                        throw new IllegalArgumentException("Ime psa ne smije biti prazno");
+                    }
+
+                    Dog pas = new Dog(ime, dob, pasmina, velicina, status, tezina, spol);
+
+                    MongoDatabase baza = MongoDBConnection.getDatabase();
+                    MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
+
+                    //koristi se ID prvobitno odabranog psa za izmjenu podataka
+                    Document dokument = pas.toDocument();
+
+                    kolekcija.updateOne(
+                            Filters.eq("_id", odabraniPas.getId()),
+                            new Document("$set", dokument)
+                    );
+
+                    ucitajTabelu();
+
+                    imeField.setText("");
+                    dobField.setText("");
+                    pasminaField.setText("");
+                    tezinaField.setText("");
+
+                    JOptionPane.showMessageDialog(mainPanel, "Podaci o psu su uspjesno izmijenjeni!");
+
+                } catch (NumberFormatException greska) {
+                    JOptionPane.showMessageDialog(mainPanel, "Unesite ispravnu dob i tezinu!");
+                } catch (IllegalArgumentException greska) {
+                    JOptionPane.showMessageDialog(mainPanel, greska.getMessage());
                 }
             }
         });
@@ -176,7 +242,7 @@ public class PawPalGUI {
         return mainPanel;
     }
 
-    //popunjavanje tabele podacima iz baze
+    //popunjavanje tabele, poziva se nakon svake izmjene u bazi
     public void ucitajTabelu() {
         DefaultTableModel model = new DefaultTableModel();
 
@@ -212,7 +278,6 @@ public class PawPalGUI {
         MongoDatabase baza = MongoDBConnection.getDatabase();
         MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
 
-        //citanje dokumenata i pretvaranje u Dog objekte
         for (Document dokument : kolekcija.find()) {
             String ime = dokument.getString("ime");
             int dob = dokument.getInteger("dob");
@@ -223,6 +288,8 @@ public class PawPalGUI {
             String spol = dokument.getString("spol");
 
             Dog pas = new Dog(ime, dob, pasmina, velicina, status, tezina, spol);
+
+            //cuvanje ID-a koji nam kasnije treba za izmjenu i brisanje
             pas.setId(dokument.getObjectId("_id"));
             psi.add(pas);
         }

@@ -58,7 +58,7 @@ public class Main {
         psi.add(pas3);
         psi.add(pas4);
 
-        //uvrstavanje pocetnih pasa u bazu
+        //dodavanje pocetnih pasa ako je baza prazna
         if (kolekcija.countDocuments() == 0) {
             for (Dog pas : psi) {
                 Document dokument = pas.toDocument();
