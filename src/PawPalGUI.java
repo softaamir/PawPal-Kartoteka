@@ -5,6 +5,8 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Updates;
 import org.bson.Document;
 
 public class PawPalGUI {
@@ -24,11 +26,12 @@ public class PawPalGUI {
     private JPanel mainPanel;
     private JPanel dugmadPanel;
     private JTable psiTable;
+    private ArrayList<Dog> psi;
 
     public PawPalGUI() {
         ucitajTabelu();
 
-        //dodavanje psa klikom na dugme
+        //dodavanje psa
         dodajButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -72,6 +75,50 @@ public class PawPalGUI {
                 }
             }
         });
+
+        //udomljavanje psa
+        udomiButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                int indeks = psiTable.getSelectedRow();
+
+                //provjera da li je pas oznacen
+                if (indeks == -1) {
+                    JOptionPane.showMessageDialog(mainPanel, "Oznacite psa!");
+                    return;
+                }
+
+                Dog pas = psi.get(indeks);
+
+                if (pas.getStatus().equals("Udomljen")) {
+                    JOptionPane.showMessageDialog(mainPanel, "Pas je vec udomljen!");
+                    return;
+                }
+
+                //potvrda udomljavanja
+                int potvrda = JOptionPane.showConfirmDialog(
+                        mainPanel,
+                        "Da li zelite udomiti psa " + pas.getIme() + "?",
+                        "Potvrda udomljavanja",
+                        JOptionPane.YES_NO_OPTION
+                );
+
+                if (potvrda == JOptionPane.YES_OPTION) {
+                    MongoDatabase baza = MongoDBConnection.getDatabase();
+                    MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
+
+                    //promjena statusa oznacenog psa u bazi
+                    kolekcija.updateOne(
+                            Filters.eq("_id", pas.getId()),
+                            Updates.set("status", "Udomljen")
+                    );
+
+                    ucitajTabelu();
+
+                    JOptionPane.showMessageDialog(mainPanel, "Pas je uspjesno udomljen!");
+                }
+            }
+        });
     }
 
     public JPanel getMainPanel() {
@@ -90,9 +137,8 @@ public class PawPalGUI {
         model.addColumn("Tezina");
         model.addColumn("Spol");
 
-        ArrayList<Dog> psi = dohvatiPse();
+        psi = dohvatiPse();
 
-        //svaki pas se prikazuje u posebnom redu tabele
         for (Dog pas : psi) {
             model.addRow(new Object[]{
                     pas.getIme(),
@@ -126,6 +172,7 @@ public class PawPalGUI {
             String spol = dokument.getString("spol");
 
             Dog pas = new Dog(ime, dob, pasmina, velicina, status, tezina, spol);
+            pas.setId(dokument.getObjectId("_id"));
             psi.add(pas);
         }
 

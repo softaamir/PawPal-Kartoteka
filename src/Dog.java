@@ -1,4 +1,5 @@
 import org.bson.Document;
+import org.bson.types.ObjectId;
 
 public class Dog {
         //atributi psa
@@ -9,6 +10,7 @@ public class Dog {
         private String status;
         private double tezina;
         private String spol;
+        private ObjectId id;
 
         //konstruktor za postavljanje vrijednosti o psu
         public Dog(String ime, int dob, String pasmina, String velicina, String status, double tezina, String spol) {
@@ -25,32 +27,32 @@ public class Dog {
         public String getIme() {
             return ime;
         }
-
         public int getDob() {
             return dob;
         }
-
         public String getPasmina() {
             return pasmina;
         }
-
         public String getVelicina() {
             return velicina;
         }
-
         public String getStatus() {
             return status;
         }
-
         public double getTezina() {
             return tezina;
         }
-
         public String getSpol() {
             return spol;
         }
+        public ObjectId getId() { return id; }
 
         //setter metode za izmjene podataka o psu
+
+        public void setId(ObjectId id) {
+            this.id = id;
+        }
+
         public void setIme(String ime) {
             this.ime = ime;
         }
