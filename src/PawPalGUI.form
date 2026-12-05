@@ -152,6 +152,11 @@
                   <grid row="9" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
                 <properties>
+                  <model>
+                    <item value="Mali"/>
+                    <item value="Srednji"/>
+                    <item value="Veliki"/>
+                  </model>
                   <name value=""/>
                 </properties>
               </component>
@@ -159,13 +164,24 @@
                 <constraints>
                   <grid row="11" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
-                <properties/>
+                <properties>
+                  <model>
+                    <item value="Muški"/>
+                    <item value="Ženski"/>
+                  </model>
+                </properties>
               </component>
               <component id="83b49" class="javax.swing.JComboBox" binding="statusCombo">
                 <constraints>
                   <grid row="13" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
-                <properties/>
+                <properties>
+                  <model>
+                    <item value="U skloništu"/>
+                    <item value="Udomljen"/>
+                    <item value="Na liječenju"/>
+                  </model>
+                </properties>
               </component>
               <component id="5d233" class="javax.swing.JLabel">
                 <constraints>
@@ -201,12 +217,16 @@
             <preferred-size width="550" height="150"/>
           </grid>
         </constraints>
-        <properties/>
+        <properties>
+          <enabled value="true"/>
+        </properties>
         <border type="none"/>
         <children>
           <component id="b93ec" class="javax.swing.JTable" binding="psiTable">
             <constraints/>
-            <properties/>
+            <properties>
+              <autoCreateRowSorter value="true"/>
+            </properties>
           </component>
         </children>
       </scrollpane>
