@@ -1,5 +1,6 @@
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -30,6 +31,20 @@ public class PawPalGUI {
 
     public PawPalGUI() {
         ucitajTabelu();
+
+        //postavljanje boja dugmadi
+        dodajButton.setBackground(new Color(40, 125, 70));
+        izmijeniButton.setBackground(new Color(50, 103, 173));
+        obrisiButton.setBackground(new Color(181, 60, 60));
+        udomiButton.setBackground(new Color(121, 80, 168));
+        exportButton.setBackground(new Color(85, 85, 85));
+
+        //postavljanje boje teksta
+        dodajButton.setForeground(Color.WHITE);
+        izmijeniButton.setForeground(Color.WHITE);
+        obrisiButton.setForeground(Color.WHITE);
+        udomiButton.setForeground(Color.WHITE);
+        exportButton.setForeground(Color.WHITE);
 
         //dodavanje psa
         dodajButton.addActionListener(new ActionListener() {
@@ -116,6 +131,42 @@ public class PawPalGUI {
                     ucitajTabelu();
 
                     JOptionPane.showMessageDialog(mainPanel, "Pas je uspjesno udomljen!");
+                }
+            }
+        });
+
+        //brisanje psa
+        obrisiButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                int indeks = psiTable.getSelectedRow();
+
+                //provjera da li je pas oznacen
+                if (indeks == -1) {
+                    JOptionPane.showMessageDialog(mainPanel, "Oznacite psa!");
+                    return;
+                }
+
+                Dog pas = psi.get(indeks);
+
+                //potvrda brisanja
+                int potvrda = JOptionPane.showConfirmDialog(
+                        mainPanel,
+                        "Da li zelite obrisati psa " + pas.getIme() + "?",
+                        "Potvrda brisanja",
+                        JOptionPane.YES_NO_OPTION
+                );
+
+                if (potvrda == JOptionPane.YES_OPTION) {
+                    MongoDatabase baza = MongoDBConnection.getDatabase();
+                    MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
+
+                    //brisanje oznacenog psa iz baze
+                    kolekcija.deleteOne(Filters.eq("_id", pas.getId()));
+
+                    ucitajTabelu();
+
+                    JOptionPane.showMessageDialog(mainPanel, "Pas je uspjesno obrisan!");
                 }
             }
         });

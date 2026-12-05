@@ -24,12 +24,37 @@
             <properties/>
             <border type="none"/>
             <children>
+              <component id="90399" class="javax.swing.JButton" binding="dodajButton">
+                <constraints>
+                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+                </constraints>
+                <properties>
+                  <label value="Dodaj (+)"/>
+                  <text value="Dodaj (+)"/>
+                </properties>
+              </component>
+              <component id="201e" class="javax.swing.JButton" binding="obrisiButton">
+                <constraints>
+                  <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+                </constraints>
+                <properties>
+                  <text value="Obriši (-)"/>
+                </properties>
+              </component>
               <component id="7f6dc" class="javax.swing.JButton" binding="exportButton" default-binding="true">
                 <constraints>
                   <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
                 <properties>
-                  <text value="Export"/>
+                  <text value="Export (-&gt;)"/>
+                </properties>
+              </component>
+              <component id="7205b" class="javax.swing.JButton" binding="izmijeniButton" default-binding="true">
+                <constraints>
+                  <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+                </constraints>
+                <properties>
+                  <text value="Izmijeni (~)"/>
                 </properties>
               </component>
               <component id="c91a" class="javax.swing.JButton" binding="udomiButton" default-binding="true">
@@ -37,32 +62,8 @@
                   <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
                 <properties>
-                  <text value="Udomi"/>
-                </properties>
-              </component>
-              <component id="201e" class="javax.swing.JButton" binding="obrisiButton">
-                <constraints>
-                  <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
-                </constraints>
-                <properties>
-                  <text value="Obriši"/>
-                </properties>
-              </component>
-              <component id="7205b" class="javax.swing.JButton" binding="izmijeniButton" default-binding="true">
-                <constraints>
-                  <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
-                </constraints>
-                <properties>
-                  <text value="Izmijeni"/>
-                </properties>
-              </component>
-              <component id="90399" class="javax.swing.JButton" binding="dodajButton">
-                <constraints>
-                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
-                </constraints>
-                <properties>
-                  <label value="Dodaj"/>
-                  <text value="Dodaj"/>
+                  <label value="Udomi (^)"/>
+                  <text value="Udomi (^)"/>
                 </properties>
               </component>
             </children>
