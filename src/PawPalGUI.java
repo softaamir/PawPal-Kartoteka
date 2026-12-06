@@ -11,6 +11,8 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Updates;
 import org.bson.Document;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class PawPalGUI {
     private JPanel unosPanel;
@@ -174,7 +176,6 @@ public class PawPalGUI {
 
                 if (indeks != -1) {
                     Dog pas = psi.get(indeks);
-
                     imeField.setText(pas.getIme());
                     dobField.setText(String.valueOf(pas.getDob()));
                     pasminaField.setText(pas.getPasmina());
@@ -196,7 +197,6 @@ public class PawPalGUI {
                     JOptionPane.showMessageDialog(mainPanel, "Oznacite psa!");
                     return;
                 }
-
                 Dog odabraniPas = psi.get(indeks);
 
                 try {
@@ -234,7 +234,6 @@ public class PawPalGUI {
                     tezinaField.setText("");
 
                     JOptionPane.showMessageDialog(mainPanel, "Podaci o psu su uspjesno izmijenjeni!");
-
                 } catch (NumberFormatException greska) {
                     JOptionPane.showMessageDialog(mainPanel, "Unesite ispravnu dob i tezinu!");
                 } catch (IllegalArgumentException greska) {
@@ -242,7 +241,31 @@ public class PawPalGUI {
                 }
             }
         });
-    }
+
+
+//export izvjestaja
+
+        exportButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    FileWriter writer = new FileWriter("izvjestaj.txt");
+                    writer.write("STATISTIKA\n\n");
+                    writer.write("UKUPNO: " + ukupnoLabel.getText() + "\n");
+                    writer.write("PO STATUSU: " + statusLabel.getText() + "\n");
+                    writer.write("PO VELIČINI: " + velicinaLabel.getText() + "\n");
+                    writer.write("PO SPOLU: " + spolLabel.getText() + "\n");
+
+                    writer.write("\nLista pasa:\n");
+                    for (Dog pas : psi) {
+                        writer.write(pas.getIme() +", " + pas.getDob() + ", "+ pas.getPasmina() + ", "+ pas.getVelicina() + ", " +pas.getStatus() + ", " + pas.getTezina() + " kg, " +pas.getSpol() + "\n");
+                    }
+                    writer.close();
+                    JOptionPane.showMessageDialog(mainPanel, "Izvjestaj je uspjesno kreiran!");
+                } catch (IOException greska) {JOptionPane.showMessageDialog(mainPanel, "Greska pri izvozu izvjestaja!");
+                }
+            }
+        });}
 
     public JPanel getMainPanel() {
         return mainPanel;
@@ -259,7 +282,6 @@ public class PawPalGUI {
         model.addColumn("Status");
         model.addColumn("Tezina");
         model.addColumn("Spol");
-
         psi = dohvatiPse();
 
         for (Dog pas : psi) {
@@ -273,25 +295,19 @@ public class PawPalGUI {
                     pas.getSpol()
             });
         }
-
         psiTable.setModel(model);
         osvjeziStatistiku();
     }
 
-    //za statistiku koristimo ranije napisane metode iz klase Main
+    //za statistiku koristim ranije napisane metode iz klase Main
     public void osvjeziStatistiku() {
         ukupnoLabel.setText(String.valueOf(psi.size()));
 
-        statusLabel.setText("U skloništu: " + Main.brojPremaStatusu(psi, "U skloništu")
-                + " | Udomljeni: " + Main.brojPremaStatusu(psi, "Udomljen")
-                + " | Na liječenju: " + Main.brojPremaStatusu(psi, "Na liječenju"));
+        statusLabel.setText("U skloništu: " + Main.brojPremaStatusu(psi, "U skloništu") + " | Udomljeni: " + Main.brojPremaStatusu(psi, "Udomljen") + " | Na liječenju: " + Main.brojPremaStatusu(psi, "Na liječenju"));
 
-        velicinaLabel.setText("Mali: " + Main.brojPremaVelicini(psi, "Mali")
-                + " | Srednji: " + Main.brojPremaVelicini(psi, "Srednji")
-                + " | Veliki: " + Main.brojPremaVelicini(psi, "Veliki"));
+        velicinaLabel.setText("Mali: " + Main.brojPremaVelicini(psi, "Mali") + " | Srednji: " + Main.brojPremaVelicini(psi, "Srednji") + " | Veliki: " + Main.brojPremaVelicini(psi, "Veliki"));
 
-        spolLabel.setText("Muški: " + Main.brojPremaSpolu(psi, "Muški")
-                + " | Ženski: " + Main.brojPremaSpolu(psi, "Ženski"));
+        spolLabel.setText("Muški: " + Main.brojPremaSpolu(psi, "Muški") + " | Ženski: " + Main.brojPremaSpolu(psi, "Ženski"));
     }
 
     //dohvatanje svih pasa iz MongoDB baze
@@ -312,11 +328,12 @@ public class PawPalGUI {
 
             Dog pas = new Dog(ime, dob, pasmina, velicina, status, tezina, spol);
 
-            //cuvanje ID-a koji nam kasnije treba za izmjenu i brisanje
+            //cuvanje ID-a koji treba za izmjenu i brisanje
             pas.setId(dokument.getObjectId("_id"));
             psi.add(pas);
         }
 
         return psi;
     }
+
 }

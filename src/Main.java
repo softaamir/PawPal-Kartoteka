@@ -39,6 +39,7 @@ public class Main {
         return brSpol;
     }
 
+
     public static void main(String[] args) {
 
         MongoDatabase baza = MongoDBConnection.getDatabase();
@@ -53,10 +54,7 @@ public class Main {
 
         //kreiranje liste i dodavanje pocetnih pasa
         ArrayList<Dog> psi = new ArrayList<>();
-        psi.add(pas1);
-        psi.add(pas2);
-        psi.add(pas3);
-        psi.add(pas4);
+        psi.add(pas1); psi.add(pas2); psi.add(pas3); psi.add(pas4);
 
         //dodavanje pocetnih pasa ako je baza prazna
         if (kolekcija.countDocuments() == 0) {
@@ -66,7 +64,7 @@ public class Main {
             }
         }
 
-        //kreiranje GUI prozora
+        //GUI prozor
         JFrame prozor = new JFrame("PawPal");
         PawPalGUI gui = new PawPalGUI();
         prozor.setContentPane(gui.getMainPanel());
@@ -75,4 +73,5 @@ public class Main {
         prozor.setLocationRelativeTo(null);
         prozor.setVisible(true);
     }
+
 }

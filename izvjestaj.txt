@@ -1,0 +1,14 @@
+STATISTIKA
+
+UKUPNO: 6
+PO STATUSU: U skloništu: 3 | Udomljeni: 3 | Na liječenju: 0
+PO VELIČINI: Mali: 0 | Srednji: 3 | Veliki: 3
+PO SPOLU: Muški: 3 | Ženski: 3
+
+Lista pasa:
+Rex, 3, Mješanac, Srednji, Udomljen, 15.5 kg, Muški
+Luna, 2, Labrador, Veliki, U skloništu, 28.0 kg, Ženski
+Boris, 5, Mješanac, Srednji, Udomljen, 18.2 kg, Muški
+Zara, 1, Husky, Veliki, U skloništu, 22.0 kg, Ženski
+Boris, 5, Mješanac, Srednji, Udomljen, 18.2 kg, Muški
+Luna, 2, Labrador, Veliki, U skloništu, 28.0 kg, Ženski
