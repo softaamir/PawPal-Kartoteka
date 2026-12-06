@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
-import com.mongodb.client.model.Updates;
 import org.bson.Document;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -38,9 +37,13 @@ public class PawPalGUI {
     private JLabel velicinaLabel;
     private JLabel spolLabel;
     private ArrayList<Dog> psi;
+    private MongoCollection<Document> kolekcija;
 
     public PawPalGUI() {
+        MongoDatabase baza = MongoDBConnection.getDatabase();
+        kolekcija = baza.getCollection("kolekcija");
         ucitajTabelu();
+        psiTable.setDefaultEditor(Object.class, null);
 
         //boje teksta na dugmadima
         dodajButton.setForeground(new Color(40, 125, 70));
@@ -52,34 +55,16 @@ public class PawPalGUI {
             @Override
             public void actionPerformed(ActionEvent e) {
                 try {
-                    String ime = imeField.getText();
-                    int dob = Integer.parseInt(dobField.getText());
-                    String pasmina = pasminaField.getText();
-                    String velicina = (String) velicinaCombo.getSelectedItem();
-                    String status = (String) statusCombo.getSelectedItem();
-                    double tezina = Double.parseDouble(tezinaField.getText());
-                    String spol = (String) spolCombo.getSelectedItem();
-
-                    if (ime.isBlank()) {
-                        throw new IllegalArgumentException("Ime psa ne smije biti prazno");
-                    }
-
-                    Dog pas = new Dog(ime, dob, pasmina, velicina, status, tezina, spol);
+                    Dog pas = ucitajPsaIzPolja();
 
                     //pretvaranje objekta u dokument i upis u bazu
-                    MongoDatabase baza = MongoDBConnection.getDatabase();
-                    MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
-
                     Document dokument = pas.toDocument();
                     kolekcija.insertOne(dokument);
                     Main.zapisiAktivnost("Dodan pas: " + pas.getIme());
                     ucitajTabelu();
 
-                    //praznjenje polja za unos sljedeceg psa
-                    imeField.setText("");
-                    dobField.setText("");
-                    pasminaField.setText("");
-                    tezinaField.setText("");
+
+                    ocistiPolja();
 
                     JOptionPane.showMessageDialog(mainPanel, "Pas je uspjesno dodan!");
 
@@ -117,13 +102,12 @@ public class PawPalGUI {
                 );
 
                 if (potvrda == JOptionPane.YES_OPTION) {
-                    MongoDatabase baza = MongoDBConnection.getDatabase();
-                    MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
-
                     //mijenja se samo status psa, ostali podaci ostaju isti
+                    Document dokument = new Document();
+                    dokument.append("status", "Udomljen");
                     kolekcija.updateOne(
                             Filters.eq("_id", pas.getId()),
-                            Updates.set("status", "Udomljen")
+                            new Document("$set", dokument)
                     );
                     Main.zapisiAktivnost("Udomljen pas: " + pas.getIme());
                     ucitajTabelu();
@@ -155,13 +139,11 @@ public class PawPalGUI {
                 );
 
                 if (potvrda == JOptionPane.YES_OPTION) {
-                    MongoDatabase baza = MongoDBConnection.getDatabase();
-                    MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
-
                     //brisanje psa prema njegovom ID-u
                     kolekcija.deleteOne(Filters.eq("_id", pas.getId()));
                     Main.zapisiAktivnost("Obrisan pas: "+ pas.getIme());
                     ucitajTabelu();
+                    ocistiPolja();
 
                     JOptionPane.showMessageDialog(mainPanel, "Pas je uspjesno obrisan!");
                 }
@@ -201,22 +183,7 @@ public class PawPalGUI {
 
                 try {
                     //preuzimanje i provjera podataka kao kod dodavanja psa
-                    String ime = imeField.getText();
-                    int dob = Integer.parseInt(dobField.getText());
-                    String pasmina = pasminaField.getText();
-                    String velicina = (String) velicinaCombo.getSelectedItem();
-                    String status = (String) statusCombo.getSelectedItem();
-                    double tezina = Double.parseDouble(tezinaField.getText());
-                    String spol = (String) spolCombo.getSelectedItem();
-
-                    if (ime.isBlank()) {
-                        throw new IllegalArgumentException("Ime psa ne smije biti prazno");
-                    }
-
-                    Dog pas = new Dog(ime, dob, pasmina, velicina, status, tezina, spol);
-
-                    MongoDatabase baza = MongoDBConnection.getDatabase();
-                    MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
+                    Dog pas = ucitajPsaIzPolja();
 
                     //koristi se ID prvobitno odabranog psa za izmjenu podataka
                     Document dokument = pas.toDocument();
@@ -227,11 +194,7 @@ public class PawPalGUI {
                     );
                     Main.zapisiAktivnost("Izmijenjeni podaci o psu: "+ odabraniPas.getIme());
                     ucitajTabelu();
-
-                    imeField.setText("");
-                    dobField.setText("");
-                    pasminaField.setText("");
-                    tezinaField.setText("");
+                    ocistiPolja();
 
                     JOptionPane.showMessageDialog(mainPanel, "Podaci o psu su uspjesno izmijenjeni!");
                 } catch (NumberFormatException greska) {
@@ -269,6 +232,29 @@ public class PawPalGUI {
 
     public JPanel getMainPanel() {
         return mainPanel;
+    }
+
+    //preuzimanje podataka iz polja za unos
+    public Dog ucitajPsaIzPolja() {
+        String ime = imeField.getText();
+        int dob = Integer.parseInt(dobField.getText());
+        String pasmina = pasminaField.getText();
+        String velicina = (String) velicinaCombo.getSelectedItem();
+        String status = (String) statusCombo.getSelectedItem();
+        double tezina = Double.parseDouble(tezinaField.getText());
+        String spol = (String) spolCombo.getSelectedItem();
+        return new Dog(ime, dob, pasmina, velicina, status, tezina, spol);
+    }
+
+    //praznjenje polja i vracanje pocetnih vrijednosti
+    public void ocistiPolja() {
+        imeField.setText("");
+        dobField.setText("");
+        pasminaField.setText("");
+        tezinaField.setText("");
+        velicinaCombo.setSelectedIndex(0);
+        statusCombo.setSelectedIndex(0);
+        spolCombo.setSelectedIndex(0);
     }
 
     //popunjavanje tabele, poziva se nakon svake izmjene u bazi
@@ -313,9 +299,6 @@ public class PawPalGUI {
     //dohvatanje svih pasa iz MongoDB baze
     public ArrayList<Dog> dohvatiPse() {
         ArrayList<Dog> psi = new ArrayList<>();
-
-        MongoDatabase baza = MongoDBConnection.getDatabase();
-        MongoCollection<Document> kolekcija = baza.getCollection("kolekcija");
 
         for (Document dokument : kolekcija.find()) {
             String ime = dokument.getString("ime");

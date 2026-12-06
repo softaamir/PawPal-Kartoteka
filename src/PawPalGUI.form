@@ -226,7 +226,7 @@
           <component id="b93ec" class="javax.swing.JTable" binding="psiTable">
             <constraints/>
             <properties>
-              <autoCreateRowSorter value="true"/>
+              <autoCreateRowSorter value="false"/>
             </properties>
           </component>
         </children>

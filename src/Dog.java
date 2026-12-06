@@ -54,7 +54,11 @@ public class Dog {
     }
 
     public void setIme(String ime) {
-        this.ime = ime;
+        if (ime.isBlank()) {
+            throw new IllegalArgumentException("Ime psa ne smije biti prazno");
+        } else {
+            this.ime = ime;
+        }
     }
 
     public void setDob(int dob) {
