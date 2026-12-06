@@ -3,8 +3,21 @@ import com.mongodb.client.MongoDatabase;
 import org.bson.Document;
 import com.mongodb.client.MongoCollection;
 import javax.swing.*;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
 
 public class Main {
+
+    //zapisivanje aktivnosti u log datoteku
+    public static void zapisiAktivnost(String opis) {
+        try {
+            FileWriter writer = new FileWriter("aktivnosti.txt", true);
+            writer.write(LocalDateTime.now() +" - "+ opis+"\n");
+            writer.close();
+        } catch (IOException greska) {
+            JOptionPane.showMessageDialog(null, "Greska pri zapisivanju aktivnosti!");
+        }    }
 
     //metoda za brojanje pasa po statusu
     public static int brojPremaStatusu(ArrayList<Dog> psi, String status) {
@@ -61,6 +74,7 @@ public class Main {
             for (Dog pas : psi) {
                 Document dokument = pas.toDocument();
                 kolekcija.insertOne(dokument);
+                zapisiAktivnost("Dodan pocetni pas: " + pas.getIme());
             }
         }
 

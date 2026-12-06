@@ -72,7 +72,7 @@ public class PawPalGUI {
 
                     Document dokument = pas.toDocument();
                     kolekcija.insertOne(dokument);
-
+                    Main.zapisiAktivnost("Dodan pas: " + pas.getIme());
                     ucitajTabelu();
 
                     //praznjenje polja za unos sljedeceg psa
@@ -125,7 +125,7 @@ public class PawPalGUI {
                             Filters.eq("_id", pas.getId()),
                             Updates.set("status", "Udomljen")
                     );
-
+                    Main.zapisiAktivnost("Udomljen pas: " + pas.getIme());
                     ucitajTabelu();
 
                     JOptionPane.showMessageDialog(mainPanel, "Pas je uspjesno udomljen!");
@@ -160,7 +160,7 @@ public class PawPalGUI {
 
                     //brisanje psa prema njegovom ID-u
                     kolekcija.deleteOne(Filters.eq("_id", pas.getId()));
-
+                    Main.zapisiAktivnost("Obrisan pas: "+ pas.getIme());
                     ucitajTabelu();
 
                     JOptionPane.showMessageDialog(mainPanel, "Pas je uspjesno obrisan!");
@@ -225,7 +225,7 @@ public class PawPalGUI {
                             Filters.eq("_id", odabraniPas.getId()),
                             new Document("$set", dokument)
                     );
-
+                    Main.zapisiAktivnost("Izmijenjeni podaci o psu: "+ odabraniPas.getIme());
                     ucitajTabelu();
 
                     imeField.setText("");
