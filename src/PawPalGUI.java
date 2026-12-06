@@ -29,6 +29,12 @@ public class PawPalGUI {
     private JPanel mainPanel;
     private JPanel dugmadPanel;
     private JTable psiTable;
+    private JLabel statistikaLabel;
+    private JPanel statistikaPanel;
+    private JLabel ukupnoLabel;
+    private JLabel statusLabel;
+    private JLabel velicinaLabel;
+    private JLabel spolLabel;
     private ArrayList<Dog> psi;
 
     public PawPalGUI() {
@@ -269,6 +275,23 @@ public class PawPalGUI {
         }
 
         psiTable.setModel(model);
+        osvjeziStatistiku();
+    }
+
+    //za statistiku koristimo ranije napisane metode iz klase Main
+    public void osvjeziStatistiku() {
+        ukupnoLabel.setText(String.valueOf(psi.size()));
+
+        statusLabel.setText("U skloništu: " + Main.brojPremaStatusu(psi, "U skloništu")
+                + " | Udomljeni: " + Main.brojPremaStatusu(psi, "Udomljen")
+                + " | Na liječenju: " + Main.brojPremaStatusu(psi, "Na liječenju"));
+
+        velicinaLabel.setText("Mali: " + Main.brojPremaVelicini(psi, "Mali")
+                + " | Srednji: " + Main.brojPremaVelicini(psi, "Srednji")
+                + " | Veliki: " + Main.brojPremaVelicini(psi, "Veliki"));
+
+        spolLabel.setText("Muški: " + Main.brojPremaSpolu(psi, "Muški")
+                + " | Ženski: " + Main.brojPremaSpolu(psi, "Ženski"));
     }
 
     //dohvatanje svih pasa iz MongoDB baze
